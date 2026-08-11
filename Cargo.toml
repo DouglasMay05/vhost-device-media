@@ -1,0 +1,25 @@
+[package]
+name = "vhost-device-media"
+version = "0.1.0"
+edition = "2021"
+description = "vhost-user daemon for virtio-media devices (device ID 48)"
+license = "Apache-2.0 OR BSD-3-Clause"
+
+[dependencies]
+anyhow = "1.0"
+clap = { version = "4.5", features = ["derive"] }
+env_logger = "0.11"
+libc = "0.2"
+log = "0.4"
+thiserror = "1.0"
+vhost = { version = "0.17", features = ["vhost-user-backend"] }
+vhost-user-backend = "0.23"
+virtio-bindings = "0.2.7"
+virtio-media = { path = "../virtio-media/device", default-features = false, features = ["simple-device"] }
+virtio-media-libcamera = { path = "../virtio-media/extras/libcamera-camera" }
+virtio-queue = "0.18"
+vm-memory = { version = "0.18", features = ["backend-mmap", "backend-atomic"] }
+vmm-sys-util = "0.15"
+
+[features]
+default = []
